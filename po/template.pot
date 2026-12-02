@@ -10,56 +10,126 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: package/contents/ui/FullRepresentation.qml:24 package/contents/ui/main.qml:29
-msgid "Script Bar"
+#: package/contents/ui/FullRepresentation.qml:46 package/contents/ui/FullRepresentation.qml:48 package/contents/ui/main.qml:51
+msgid "Run now"
 msgstr ""
 
-#: package/contents/ui/FullRepresentation.qml:39 package/contents/ui/FullRepresentation.qml:41 package/contents/ui/main.qml:37
-msgid "Refresh"
+#: package/contents/ui/FullRepresentation.qml:53 package/contents/ui/FullRepresentation.qml:55 package/contents/ui/FullRepresentation.qml:78 package/contents/ui/main.qml:56
+msgid "Edit script"
 msgstr ""
 
-#: package/contents/ui/FullRepresentation.qml:47 package/contents/ui/FullRepresentation.qml:49
+#: package/contents/ui/FullRepresentation.qml:60 package/contents/ui/FullRepresentation.qml:62
 msgid "Configure..."
 msgstr ""
 
-#: package/contents/ui/FullRepresentation.qml:84
-msgid "%1%"
+#: package/contents/ui/FullRepresentation.qml:116
+msgid "The script has no menu items"
 msgstr ""
 
-#: package/contents/ui/FullRepresentation.qml:95
-msgid "Cannot read data"
+#: package/contents/ui/FullRepresentation.qml:116
+msgid "Running the script..."
 msgstr ""
 
-#: package/contents/ui/FullRepresentation.qml:95
-msgid "Nothing to show"
+#: package/contents/ui/FullRepresentation.qml:117
+msgid "Lines after \"---\" in the script output appear here."
 msgstr ""
 
-#: package/contents/ui/FullRepresentation.qml:95 package/contents/ui/main.qml:54
-msgid "Loading..."
+#: package/contents/ui/FullRepresentation.qml:127
+msgid "Updated %1, every %2"
 msgstr ""
 
-#: package/contents/ui/FullRepresentation.qml:107
+#: package/contents/ui/FullRepresentation.qml:128
 msgid "Updated %1"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:14
-msgid "Refresh every (seconds):"
+#: package/contents/ui/configGeneral.qml:23
+msgid "Choose a plugin script"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:21
-msgid "Warn above (%):"
+#: package/contents/ui/configGeneral.qml:30
+msgid "Script:"
 msgstr ""
 
-#: package/contents/ui/main.qml:57
-msgid "Everything is fine"
+#: package/contents/ui/configGeneral.qml:34
+msgid "bundled example: system.10s.sh"
 msgstr ""
 
-#: package/contents/ui/main.qml:57
-msgid "1 item needs attention"
-msgid_plural "%1 items need attention"
+#: package/contents/ui/configGeneral.qml:38
+msgid "Browse..."
+msgstr ""
+
+#: package/contents/ui/configGeneral.qml:46
+msgid "Any executable that prints text: an xbar / BitBar / Argos plugin works as it is. The refresh interval comes from the file name, e.g. weather.15m.py runs every 15 minutes."
+msgstr ""
+
+#: package/contents/ui/configGeneral.qml:51
+msgid "Example scripts"
+msgstr ""
+
+#: package/contents/ui/configGeneral.qml:56
+msgid "xbar plugin collection"
+msgstr ""
+
+#: package/contents/ui/configGeneral.qml:67
+msgid "Run every (seconds):"
+msgstr ""
+
+#: package/contents/ui/configGeneral.qml:70 package/contents/ui/configGeneral.qml:71
+msgid "from file name"
+msgstr ""
+
+#: package/contents/ui/configGeneral.qml:75
+msgid "Also run when the popup opens"
+msgstr ""
+
+#: package/contents/ui/configGeneral.qml:79
+msgid "Stop the script after (seconds):"
+msgstr ""
+
+#: package/contents/ui/configGeneral.qml:90
+msgid "Switch panel lines every (seconds):"
+msgstr ""
+
+#: package/contents/ui/configGeneral.qml:96
+msgid "Maximum panel width:"
+msgstr ""
+
+#: package/contents/ui/configGeneral.qml:102
+msgid "Show an icon next to the text"
+msgstr ""
+
+#: package/contents/ui/configGeneral.qml:106
+msgid "Terminal command:"
+msgstr ""
+
+#: package/contents/ui/configGeneral.qml:107
+msgid "Used for actions with terminal=true, e.g. \"konsole -e\", \"kitty\" or \"alacritty -e\"."
+msgstr ""
+
+#: package/contents/ui/main.qml:63
+msgid "1 day"
+msgid_plural "%1 days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: package/contents/ui/main.qml:94
+#: package/contents/ui/main.qml:64
+msgid "1 hour"
+msgid_plural "%1 hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: package/contents/ui/main.qml:65
+msgid "1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: package/contents/ui/main.qml:66
+msgid "1 second"
+msgid_plural "%1 seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: package/contents/ui/main.qml:104
 msgid "Helper failed (exit code %1)"
 msgstr ""

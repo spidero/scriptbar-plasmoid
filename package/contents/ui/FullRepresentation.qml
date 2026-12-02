@@ -9,38 +9,51 @@ import org.kde.kirigami as Kirigami
 PlasmaExtras.Representation {
     id: full
 
-    Layout.minimumWidth: Kirigami.Units.gridUnit * 18
-    Layout.minimumHeight: Kirigami.Units.gridUnit * 12
+    Layout.minimumWidth: Kirigami.Units.gridUnit * 16
+    Layout.minimumHeight: Kirigami.Units.gridUnit * 8
     Layout.preferredWidth: Kirigami.Units.gridUnit * 22
-    Layout.preferredHeight: Kirigami.Units.gridUnit * 20
+    Layout.preferredHeight: Math.min(Kirigami.Units.gridUnit * 30, Math.max(Kirigami.Units.gridUnit * 10, column.implicitHeight + Kirigami.Units.gridUnit * 4))
 
     collapseMarginsHint: true
+
+    // Several header lines are also listed at the top of the dropdown (unless dropdown=false).
+    readonly property var entries: {
+        const top = root.header.length > 1 ? root.header.filter(h => h.dropdown) : [];
+        if (top.length > 0 && root.items.length > 0) {
+            return top.concat([{ separator: true, children: [] }]).concat(root.items);
+        }
+        return top.concat(root.items);
+    }
 
     header: PlasmaExtras.PlasmoidHeading {
         contentItem: RowLayout {
             Kirigami.Heading {
                 Layout.fillWidth: true
                 level: 3
-                text: i18n("Script Bar")
+                text: root.pluginTitle
                 elide: Text.ElideRight
             }
-
             PlasmaComponents3.BusyIndicator {
                 implicitWidth: Kirigami.Units.iconSizes.smallMedium
                 implicitHeight: implicitWidth
                 running: root.busy
                 visible: root.busy
             }
-
             PlasmaComponents3.ToolButton {
                 icon.name: "view-refresh"
                 enabled: !root.busy
-                onClicked: root.refresh()
-                PlasmaComponents3.ToolTip.text: i18n("Refresh")
+                onClicked: root.refresh(true)
+                PlasmaComponents3.ToolTip.text: i18n("Run now")
                 PlasmaComponents3.ToolTip.visible: hovered
-                Accessible.name: i18n("Refresh")
+                Accessible.name: i18n("Run now")
             }
-
+            PlasmaComponents3.ToolButton {
+                icon.name: "document-edit"
+                onClicked: root.editScript()
+                PlasmaComponents3.ToolTip.text: i18n("Edit script")
+                PlasmaComponents3.ToolTip.visible: hovered
+                Accessible.name: i18n("Edit script")
+            }
             PlasmaComponents3.ToolButton {
                 icon.name: "configure"
                 onClicked: Plasmoid.internalAction("configure").trigger()
@@ -55,47 +68,53 @@ PlasmaExtras.Representation {
         anchors.fill: parent
         spacing: Kirigami.Units.smallSpacing
 
+        Kirigami.InlineMessage {
+            Layout.fillWidth: true
+            type: Kirigami.MessageType.Error
+            visible: root.errorText !== ""
+            text: root.errorText
+            actions: [
+                Kirigami.Action {
+                    text: i18n("Edit script")
+                    icon.name: "document-edit"
+                    onTriggered: root.editScript()
+                }
+            ]
+        }
+
         PlasmaComponents3.ScrollView {
             Layout.fillWidth: true
             Layout.fillHeight: true
 
-            contentItem: ListView {
-                id: list
-                model: root.items
+            contentItem: Flickable {
+                contentWidth: width
+                contentHeight: column.implicitHeight
                 clip: true
-                delegate: PlasmaComponents3.ItemDelegate {
-                    required property var modelData
-                    width: ListView.view.width
-                    contentItem: RowLayout {
-                        spacing: Kirigami.Units.smallSpacing
-                        Rectangle {
-                            implicitWidth: Kirigami.Units.gridUnit * 0.6
-                            implicitHeight: implicitWidth
-                            radius: width / 2
-                            color: root.severityColor(modelData.severity)
-                        }
-                        PlasmaComponents3.Label {
+
+                ColumnLayout {
+                    id: column
+                    width: parent.width
+                    spacing: 0
+
+                    Repeater {
+                        model: full.entries
+                        delegate: MenuEntry {
+                            required property var modelData
                             Layout.fillWidth: true
-                            text: modelData.name
-                            textFormat: Text.PlainText
-                            elide: Text.ElideMiddle
-                        }
-                        PlasmaComponents3.Label {
-                            text: i18n("%1%", modelData.percent)
-                            color: modelData.severity === "ok" ? Kirigami.Theme.textColor : root.severityColor(modelData.severity)
+                            item: modelData
                         }
                     }
                 }
-
-                PlasmaExtras.PlaceholderMessage {
-                    anchors.centerIn: parent
-                    width: parent.width - Kirigami.Units.gridUnit * 2
-                    visible: list.count === 0
-                    iconName: root.lastError !== "" ? "data-error" : "dialog-information"
-                    text: root.lastError !== "" ? i18n("Cannot read data") : (root.status ? i18n("Nothing to show") : i18n("Loading..."))
-                    explanation: root.lastError
-                }
             }
+        }
+
+        PlasmaExtras.PlaceholderMessage {
+            Layout.fillWidth: true
+            Layout.alignment: Qt.AlignCenter
+            visible: full.entries.length === 0 && root.errorText === ""
+            iconName: "utilities-terminal"
+            text: root.doc ? i18n("The script has no menu items") : i18n("Running the script...")
+            explanation: root.doc ? i18n("Lines after \"---\" in the script output appear here.") : ""
         }
 
         PlasmaComponents3.Label {
@@ -103,8 +122,10 @@ PlasmaExtras.Representation {
             horizontalAlignment: Text.AlignRight
             font: Kirigami.Theme.smallFont
             opacity: 0.7
-            visible: root.status !== null
-            text: i18n("Updated %1", Qt.formatTime(root.lastUpdate, Qt.locale().timeFormat(Locale.ShortFormat)))
+            visible: root.doc !== null
+            text: root.interval > 0
+                ? i18n("Updated %1, every %2", Qt.formatTime(root.lastUpdate, Qt.locale().timeFormat(Locale.ShortFormat)), root.formatInterval(root.interval))
+                : i18n("Updated %1", Qt.formatTime(root.lastUpdate, Qt.locale().timeFormat(Locale.ShortFormat)))
         }
     }
 }

@@ -12,44 +12,101 @@ msgstr ""
 msgid "General"
 msgstr "Ogólne"
 
-msgid "Script Bar"
-msgstr "Skrypty w panelu"
+msgid "Run now"
+msgstr "Uruchom teraz"
 
-msgid "Refresh"
-msgstr "Odśwież"
-
-msgid "Loading..."
-msgstr "Wczytywanie…"
-
-msgid "1 item needs attention"
-msgid_plural "%1 items need attention"
-msgstr[0] "1 element wymaga uwagi"
-msgstr[1] "%1 elementy wymagają uwagi"
-msgstr[2] "%1 elementów wymaga uwagi"
-
-msgid "Everything is fine"
-msgstr "Wszystko w porządku"
-
-msgid "Helper failed (exit code %1)"
-msgstr "Błąd skryptu pomocniczego (kod wyjścia %1)"
+msgid "Edit script"
+msgstr "Edytuj skrypt"
 
 msgid "Configure..."
 msgstr "Konfiguruj…"
 
-msgid "%1%"
-msgstr "%1%"
+msgid "The script has no menu items"
+msgstr "Skrypt nie ma pozycji menu"
 
-msgid "Cannot read data"
-msgstr "Nie można odczytać danych"
+msgid "Running the script..."
+msgstr "Uruchamianie skryptu…"
 
-msgid "Nothing to show"
-msgstr "Brak danych do pokazania"
+msgid "Lines after \"---\" in the script output appear here."
+msgstr "Tu pojawiają się linie, które skrypt wypisze po „---”."
+
+msgid "Updated %1, every %2"
+msgstr "Aktualizacja: %1, co %2"
 
 msgid "Updated %1"
 msgstr "Aktualizacja: %1"
 
-msgid "Refresh every (seconds):"
-msgstr "Odświeżaj co (sekundy):"
+msgid "Choose a plugin script"
+msgstr "Wybierz skrypt"
 
-msgid "Warn above (%):"
-msgstr "Ostrzegaj powyżej (%):"
+msgid "Script:"
+msgstr "Skrypt:"
+
+msgid "bundled example: system.10s.sh"
+msgstr "dołączony przykład: system.10s.sh"
+
+msgid "Browse..."
+msgstr "Przeglądaj…"
+
+msgid "Any executable that prints text: an xbar / BitBar / Argos plugin works as it is. The refresh interval comes from the file name, e.g. weather.15m.py runs every 15 minutes."
+msgstr "Dowolny program wypisujący tekst: wtyczki xbar / BitBar / Argos działają bez zmian. Częstotliwość wynika z nazwy pliku, np. weather.15m.py uruchamia się co 15 minut."
+
+msgid "Example scripts"
+msgstr "Przykładowe skrypty"
+
+msgid "xbar plugin collection"
+msgstr "Kolekcja wtyczek xbar"
+
+msgid "Run every (seconds):"
+msgstr "Uruchamiaj co (sekundy):"
+
+msgid "from file name"
+msgstr "z nazwy pliku"
+
+msgid "Also run when the popup opens"
+msgstr "Uruchamiaj też przy otwarciu okienka"
+
+msgid "Stop the script after (seconds):"
+msgstr "Przerwij skrypt po (sekundy):"
+
+msgid "Switch panel lines every (seconds):"
+msgstr "Zmieniaj linie w panelu co (sekundy):"
+
+msgid "Maximum panel width:"
+msgstr "Maksymalna szerokość w panelu:"
+
+msgid "Show an icon next to the text"
+msgstr "Pokazuj ikonę obok tekstu"
+
+msgid "Terminal command:"
+msgstr "Polecenie terminala:"
+
+msgid "Used for actions with terminal=true, e.g. \"konsole -e\", \"kitty\" or \"alacritty -e\"."
+msgstr "Używane dla akcji z terminal=true, np. „konsole -e”, „kitty” albo „alacritty -e”."
+
+msgid "1 day"
+msgid_plural "%1 days"
+msgstr[0] "1 dzień"
+msgstr[1] "%1 dni"
+msgstr[2] "%1 dni"
+
+msgid "1 hour"
+msgid_plural "%1 hours"
+msgstr[0] "1 godzinę"
+msgstr[1] "%1 godziny"
+msgstr[2] "%1 godzin"
+
+msgid "1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "1 minutę"
+msgstr[1] "%1 minuty"
+msgstr[2] "%1 minut"
+
+msgid "1 second"
+msgid_plural "%1 seconds"
+msgstr[0] "1 sekundę"
+msgstr[1] "%1 sekundy"
+msgstr[2] "%1 sekund"
+
+msgid "Helper failed (exit code %1)"
+msgstr "Błąd skryptu pomocniczego (kod wyjścia %1)"

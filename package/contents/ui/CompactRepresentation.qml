@@ -1,40 +1,77 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
+import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kirigami as Kirigami
 
-// Panel / system tray icon with a status badge. The tray forces square icons
-// (ContainmentForcesSquarePlasmoids), so never put text next to the icon there.
+// Panel: the current header line of the script (icon + text). In the system tray (square)
+// or on a vertical panel only the icon is shown.
 MouseArea {
     id: compact
+
+    readonly property bool horizontal: Plasmoid.formFactor === PlasmaCore.Types.Horizontal
+    readonly property bool inTray: (Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentForcesSquarePlasmoids) !== 0
+    readonly property var line: root.currentHeader
+    readonly property bool showText: horizontal && !inTray && line !== null && line.text !== ""
+    readonly property bool hasOwnIcon: line !== null && (line.icon !== "" || line.image !== "")
+    readonly property bool showIcon: !showText || hasOwnIcon || root.cfg.showIcon || root.errorText !== ""
+
+    Layout.minimumWidth: showText ? row.implicitWidth : Kirigami.Units.iconSizes.small
+    Layout.preferredWidth: Layout.minimumWidth
+    Layout.maximumWidth: showText ? Kirigami.Units.gridUnit * Math.max(3, root.cfg.maxWidth) : -1
 
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton | Qt.MiddleButton
     onClicked: mouse => {
         if (mouse.button === Qt.MiddleButton) {
-            root.refresh();
+            root.refresh(false);
         } else {
             root.expanded = !root.expanded;
         }
     }
 
-    Kirigami.Icon {
-        id: icon
+    RowLayout {
+        id: row
         anchors.fill: parent
-        source: Plasmoid.icon
-        active: compact.containsMouse
-    }
+        spacing: Kirigami.Units.smallSpacing
 
-    Rectangle {
-        width: Math.max(6, Math.round(icon.width * 0.38))
-        height: width
-        radius: width / 2
-        anchors.right: icon.right
-        anchors.bottom: icon.bottom
-        color: root.severityColor(root.severity)
-        border.color: Kirigami.Theme.backgroundColor
-        border.width: Math.max(1, Math.round(width / 6))
-        visible: root.status !== null || root.lastError !== ""
+        Item {
+            visible: compact.showIcon
+            Layout.fillHeight: true
+            Layout.preferredWidth: compact.showText ? Math.min(height, Kirigami.Units.iconSizes.medium) : compact.width
+
+            Kirigami.Icon {
+                anchors.centerIn: parent
+                width: compact.showText ? Math.min(parent.width, Kirigami.Units.iconSizes.smallMedium) : parent.width
+                height: compact.showText ? width : parent.height
+                visible: !(compact.line && compact.line.image)
+                source: root.errorText !== "" && !(compact.line && compact.line.icon) ? "dialog-warning" : Plasmoid.icon
+                active: compact.containsMouse
+            }
+            Image {
+                anchors.centerIn: parent
+                width: Math.min(parent.width, parent.height)
+                height: width
+                visible: !!(compact.line && compact.line.image)
+                source: compact.line && compact.line.image ? compact.line.image : ""
+                fillMode: Image.PreserveAspectFit
+                smooth: true
+            }
+        }
+
+        PlasmaComponents3.Label {
+            id: label
+            visible: compact.showText
+            Layout.fillWidth: true
+            Layout.alignment: Qt.AlignVCenter
+            textFormat: Text.RichText
+            text: compact.line ? compact.line.html : ""
+            color: compact.line && compact.line.color ? compact.line.color : Kirigami.Theme.textColor
+            font.family: compact.line && compact.line.font ? compact.line.font : Kirigami.Theme.defaultFont.family
+            elide: Text.ElideRight
+            maximumLineCount: 1
+        }
     }
 }
