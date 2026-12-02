@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Script Bar: what the xbar / Argos format can do. No interval in the name: runs once and when the popup opens.
+echo "Demo | iconName=dialog-information"
+echo "---"
+echo "Plain item"
+echo "Colored item | color=#3daee9"
+echo "<b>Bold</b>, <i>italic</i> and <span foreground='#27ae60'>Pango markup</span> (Argos)"
+printf 'ANSI \033[31mred\033[0m and \033[1;32mbold green\033[0m | ansi=true\n'
+echo "Bigger text | size=16"
+echo "Link: KDE | href=https://kde.org iconName=internet-web-browser"
+echo "Run in a terminal | bash=/usr/bin/echo param1=Hello param2=from param3=Script\ Bar terminal=true"
+echo "Checked item | checked=true"
+echo "Disabled item | disabled=true"
+echo "A very long item that is cut after twenty characters | length=20 tooltip='Full text in the tooltip'"
+echo "---"
+echo "Submenu"
+echo "--Child 1"
+echo "--Child 2"
+echo "----Grandchild"
+echo "-----"
+echo "--Child after a separator"
+echo "Hidden in the dropdown | dropdown=false"

@@ -4,13 +4,37 @@
       xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
   <kcfgfile name=""/>
   <group name="General">
-    <entry name="refreshInterval" type="Int">
-      <label>Refresh interval in seconds</label>
-      <default>60</default>
+    <entry name="script" type="String">
+      <label>Plugin script; empty means the bundled system example</label>
+      <default></default>
     </entry>
-    <entry name="warnPercent" type="Int">
-      <label>Example threshold: warn above this percentage</label>
-      <default>90</default>
+    <entry name="intervalOverride" type="Int">
+      <label>Refresh interval in seconds; 0 means from the file name (name.10s.sh)</label>
+      <default>0</default>
+    </entry>
+    <entry name="refreshOnOpen" type="Bool">
+      <label>Also run the script when the popup opens</label>
+      <default>true</default>
+    </entry>
+    <entry name="timeout" type="Int">
+      <label>Stop the script after this many seconds</label>
+      <default>30</default>
+    </entry>
+    <entry name="rotateSeconds" type="Int">
+      <label>Seconds between panel lines when the script prints several</label>
+      <default>5</default>
+    </entry>
+    <entry name="maxWidth" type="Int">
+      <label>Maximum width of the panel text, in grid units</label>
+      <default>15</default>
+    </entry>
+    <entry name="showIcon" type="Bool">
+      <label>Show an icon next to the panel text when the script gives none</label>
+      <default>false</default>
+    </entry>
+    <entry name="terminalCommand" type="String">
+      <label>Terminal command for actions with terminal=true</label>
+      <default>konsole -e</default>
     </entry>
   </group>
 </kcfg>
