@@ -1,0 +1,24 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Piotr Skwarna"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Any script in your panel, with a dropdown menu: xbar, BitBar and Argos plugin compatible",
+        "Description[pl]": "Dowolny skrypt w panelu, z rozwijanym menu: zgodny z wtyczkami xbar, BitBar i Argos",
+        "EnabledByDefault": true,
+        "Icon": "utilities-terminal",
+        "Id": "io.github.spidero.scriptbar",
+        "License": "GPL-3.0-or-later",
+        "Name": "Script Bar",
+        "Name[pl]": "Skrypty w panelu",
+        "Version": "0.1.0",
+        "Website": "https://github.com/spidero/scriptbar-plasmoid"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "SystemServices"
+}
