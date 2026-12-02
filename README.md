@@ -65,6 +65,9 @@ plain emoji work), Argos `eval=`.
 
 ## Installation
 
+**From the [KDE Store](https://store.kde.org/p/2383316):** right-click the panel, *Add Widgets...*,
+*Get New Widgets...*, search for "Script Bar".
+
 **From a release:** download the `.plasmoid` file from
 [Releases](https://github.com/spidero/scriptbar-plasmoid/releases) and run
 
